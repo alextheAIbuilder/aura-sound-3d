@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --aura-neon: #00F0FF;
+  --aura-purple: #B026FF;
+  --aura-black: #050505;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--aura-black);
+  color: #ffffff;
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--aura-neon);
+  color: black;
+}
+
+@layer utilities {
+  .text-neon {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-aura-neon to-aura-purple;
+  }
+  .glow-neon {
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.5), 0 0 40px rgba(0, 240, 255, 0.2);
+  }
+}
